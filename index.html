@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="assets/ka.png">
-<title>Kelvin Anowu | Data Scientist</title>
+<title>Kelvin Anowu | Data Scientist &amp; Data Collection</title>
+<meta name="description" content="Kelvin Anowu is a data scientist in Lagos who builds data collection pipelines and turns raw data into analysis, dashboards, and predictive models.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700;900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1298,10 +1299,16 @@ h1, h2, h3, .brand, .sidebar-name {
 }
 
 .layout {
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 230px minmax(0, 1fr);
 }
 
 .sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(18px);
   border-right: 1px solid var(--border);
@@ -1317,8 +1324,9 @@ body.dark .sidebar {
 }
 
 .container {
-  max-width: 1160px;
-  padding: 42px 52px 88px;
+  width: 100%;
+  max-width: 1240px;
+  padding: 36px clamp(24px, 4vw, 58px) 72px;
 }
 
 .header {
@@ -1354,7 +1362,7 @@ body.dark .header {
 }
 
 .desktop-nav button.active {
-  color: white;
+  color: var(--bg);
   background: var(--primary);
   border-color: var(--primary);
 }
@@ -1363,326 +1371,271 @@ body.dark .header {
   border-color: var(--border);
 }
 
-.home-stage {
+.portfolio-hero {
   display: grid;
-  gap: 22px;
-}
-
-.hero-command {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.85fr);
-  gap: 22px;
-  align-items: start;
-}
-
-.hero-panel,
-.support-card,
-.section-shell,
-.stat-card,
-.skill-category,
-.pillar,
-.featured-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-soft);
-}
-
-.hero-panel {
-  padding: 40px;
-  border-radius: 28px;
-}
-
-.section-kicker {
-  display: inline-flex;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.48fr);
   align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  background: rgba(23, 63, 53, 0.07);
+  gap: clamp(24px, 4vw, 58px);
+  padding: clamp(26px, 4vw, 54px);
+  background: linear-gradient(125deg, var(--surface-strong), var(--card) 64%, var(--bg));
+  border-block: 1px solid var(--border);
+}
+
+.hero-role,
+.work-category {
   color: var(--primary);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
-.hero-title {
-  font-size: clamp(3rem, 6vw, 4.6rem);
-  line-height: 0.98;
-  margin: 18px 0 16px;
-  color: var(--text-heading);
+.portfolio-hero h1 {
+  margin: 12px 0 20px;
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 4.1vw, 4.5rem);
+  line-height: 1.04;
 }
 
-.hero-subtitle {
-  font-size: 1.05rem;
-  line-height: 1.75;
-  max-width: 60ch;
-  margin-bottom: 22px;
+.hero-summary {
+  max-width: 46ch;
+  margin: 0 0 26px;
+  font-size: 1.08rem;
 }
 
-.hero-subtitle strong {
-  color: var(--text-heading);
-}
-
-.cta-buttons {
-  align-items: center;
-  gap: 14px;
-}
-
-.btn-primary, .btn-secondary {
-  min-height: 48px;
-  border-radius: 999px;
-  padding: 12px 22px;
-}
-
-.btn-primary {
-  background: var(--primary);
-}
-
-.btn-primary:hover {
-  background: var(--primary-dark);
-  box-shadow: 0 12px 24px rgba(23, 63, 53, 0.18);
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--text-heading);
-  border: 1px solid var(--border);
-}
-
-.btn-secondary:hover {
-  background: var(--surface-strong);
-}
-
-.hero-note {
-  margin-top: 18px;
-  color: var(--text-muted);
-  font-size: 0.94rem;
-  line-height: 1.7;
-}
-
-.hero-note strong {
-  color: var(--text-heading);
-}
-
-.hero-support {
-  display: grid;
-  gap: 18px;
-}
-
-.support-card {
-  border-radius: 24px;
-  padding: 24px;
-}
-
-.support-profile {
-  display: grid;
-  gap: 18px;
-}
-
-.support-profile-top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.support-profile img {
-  width: 84px;
-  height: 84px;
-  border-radius: 18px;
+.hero-portrait {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid var(--border);
+  object-position: center 36%;
+  justify-self: end;
+  border-radius: 2px;
 }
 
-.mini-label {
-  display: block;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
-  font-weight: 700;
-  margin-bottom: 6px;
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
 }
 
-.support-identity h3 {
-  margin: 0 0 6px;
-  font-size: 1.55rem;
+.portfolio-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--bg);
+  font-weight: 600;
 }
 
-.support-identity p {
+.portfolio-button:hover {
+  background: var(--primary-dark);
+}
+
+.portfolio-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 600;
+}
+
+button.portfolio-link {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.portfolio-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portfolio-block {
+  margin-top: clamp(44px, 6vw, 76px);
+  scroll-margin-top: 84px;
+}
+
+.portfolio-block h2,
+.projects-title {
   margin: 0;
+  font-size: clamp(2rem, 3.1vw, 3.15rem);
+  line-height: 1.1;
 }
 
-.support-list {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 10px;
-  color: var(--text-muted);
-  line-height: 1.65;
-}
-
-.support-statline {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-}
-
-.support-statline .stat-chip {
-  padding: 14px 12px;
-  border-radius: 16px;
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-}
-
-.stat-chip strong {
-  display: block;
-  color: var(--text-heading);
-  font-size: 1.05rem;
-}
-
-.stats-section {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.stat-card {
-  border-radius: 22px;
-  padding: 24px;
-}
-
-.stat-card::before {
-  content: "";
-  display: block;
-  width: 44px;
-  height: 3px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-  background: var(--accent);
-}
-
-.stat-number {
-  color: var(--text-heading);
-  font-size: 2.5rem;
-  font-family: "Fraunces", serif;
-}
-
-.section-shell {
-  padding: 28px;
-  border-radius: 26px;
-}
-
-.section-title {
-  font-size: clamp(1.9rem, 3vw, 2.55rem);
+.portfolio-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
   margin-bottom: 18px;
 }
 
-.section-intro {
-  max-width: 64ch;
-  margin: -4px 0 22px;
-  color: var(--text-muted);
-  line-height: 1.75;
-}
-
-.skills-grid,
-.pillars,
-.featured-grid {
-  gap: 16px;
-}
-
-.skill-category,
-.pillar,
-.featured-card {
-  border-radius: 22px;
-  padding: 24px;
-}
-
-.skill-category h3,
-.pillar h3,
-.featured-card h3 {
-  font-size: 1.14rem;
-}
-
-.skill-tag {
-  background: var(--primary);
-}
-
-.skill-tag:nth-child(3n) {
-  background: var(--accent);
-}
-
-.pillar-icon {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+.work-entry {
   display: grid;
-  place-items: center;
-  background: rgba(23, 63, 53, 0.07);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 46px);
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
 }
 
-.featured-tag {
-  background: rgba(23, 63, 53, 0.08);
-  color: var(--primary);
-  border: 1px solid rgba(23, 63, 53, 0.08);
+.work-entry:last-child {
+  border-bottom: 1px solid var(--border);
 }
 
-.featured-tech span {
+.work-entry:hover {
+  text-decoration: none;
+}
+
+.work-image {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
   background: var(--surface-strong);
+  border: 1px solid var(--border);
 }
 
-@media (max-width: 1080px) {
-  .hero-command {
-    grid-template-columns: 1fr;
-  }
+.work-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
 
-  .support-statline {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.work-entry h3 {
+  margin: 6px 0 10px;
+  font-size: clamp(1.5rem, 2.35vw, 2.25rem);
+  line-height: 1.13;
+}
 
-  .stats-section {
-    grid-template-columns: 1fr;
-  }
+.work-entry p {
+  margin: 0 0 10px;
+}
+
+.work-entry:hover .portfolio-link,
+.work-entry:focus-visible .portfolio-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.skills-rows {
+  display: grid;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+  column-gap: 24px;
+  padding: 19px 0;
+  border-top: 1px solid var(--border);
+}
+
+.skill-row:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-row h3 {
+  margin: 0;
+  font-size: 1.28rem;
+}
+
+.skill-row p {
+  margin: 0;
+}
+
+.skill-row .skill-tools {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.projects-title {
+  margin-bottom: 24px;
+}
+
+.project-card h3 {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .header,
-  .section-shell,
-  .hero-panel,
-  .support-card,
-  .stat-card,
-  .skill-category,
-  .pillar,
-  .featured-card {
-    border-radius: 22px;
+  .sidebar {
+    display: none;
   }
 }
 
 @media (max-width: 768px) {
   .container {
-    padding: 24px 20px 72px;
+    padding: 18px 20px 52px;
+  }
+}
+
+@media (max-width: 560px) {
+  .portfolio-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 25px 22px;
   }
 
-  .header {
-    padding: 16px;
+  .hero-portrait {
+    grid-row: 1;
+    width: min(126px, 40vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    justify-self: start;
   }
 
-  .hero-panel {
-    padding: 28px 24px;
+  .portfolio-hero h1 {
+    font-size: clamp(2.12rem, 8vw, 2.8rem);
   }
 
-  .section-shell {
-    padding: 24px;
+  .work-entry,
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-title {
-    font-size: 2.65rem;
+  .work-entry {
+    gap: 14px;
   }
 
+  .skill-row {
+    row-gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: fadeInUp 0.45s ease-out both;
+  }
+
+  .hero-portrait {
+    animation: fadeInUp 0.5s ease-out 0.1s both;
+  }
+
+  .work-entry.fade-in {
+    animation: fadeInUp 0.35s ease-out;
+  }
+
+  .work-image img {
+    transition: transform 0.3s ease;
+  }
+
+  .work-entry:hover img,
+  .work-entry:focus-visible img {
+    transform: scale(1.025);
+  }
 }
 </style>
 </head>
@@ -1701,7 +1654,7 @@ body.dark .header {
 
     <h2 class="sidebar-name">Kelvin Anowu</h2>
     <p class="sidebar-bio muted">
-      AI Automation Engineer building AI agents, automation systems, and business workflows that help companies operate more efficiently.
+      Data scientist focused on data collection, data engineering, and analytics.
     </p>
 
     <div class="sidebar-links">
@@ -1750,10 +1703,9 @@ body.dark .header {
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
-  <img src="assets/Ugo1.jpg" class="sidebar-avatar" alt="Kelvin Anowu">
   <h2 class="sidebar-name">Kelvin Anowu</h2>
   <p class="sidebar-bio muted">
-    AI Automation Engineer building AI agents, automation systems, and business workflows that help companies operate more efficiently.
+    Data scientist focused on data collection, data engineering, and analytics.
   </p>
 
   <div class="sidebar-links">
@@ -1820,396 +1772,227 @@ body.dark .header {
   </div>
 
   <section id="home" class="section active">
-    <div class="home-stage">
-      <div class="hero-command">
-        <div class="hero-panel">
-          <span class="section-kicker">AI Automation Engineer • AI Agents • Business Workflows</span>
-          <h1 class="hero-title">I build AI-powered systems that automate how businesses work.</h1>
-          <p class="hero-subtitle muted">
-            I design <strong>AI systems</strong>, <strong>automation workflows</strong>, and
-            <strong>AI agents</strong> that reduce manual work, speed up operations, and help businesses
-            handle customer conversations, internal processes, and high-value workflows more efficiently.
-          </p>
-          <div class="cta-buttons">
-            <button class="btn-primary" onclick="showTab('projects'); document.querySelectorAll('.desktop-nav button')[2].classList.add('active');">
-              View Projects
-            </button>
-          </div>
-          <p class="hero-note">
-            From lead qualification and voice assistants to workflow orchestration and backend automation,
-            I build systems focused on execution, efficiency, and business impact.
-          </p>
-        </div>
-
-        <div class="hero-support">
-          <div class="support-card support-profile">
-            <div class="support-profile-top">
-              <img src="assets/Ugo1.jpg" alt="Kelvin Anowu portrait">
-              <div class="support-identity">
-                <span class="mini-label">Kelvin Anowu</span>
-                <h3>Web Scraping, Automation, and Data Systems</h3>
-                <p class="muted">Based in Lagos, building practical systems for real estate teams and data-driven businesses.</p>
-              </div>
-            </div>
-
-            <ul class="support-list">
-              <li>Certified Data Scientist with hands-on experience in analytics, automation, and backend data workflows.</li>
-              <li>Builds scraping pipelines, n8n automations, AI-assisted lead systems, and structured data products.</li>
-              <li>Focused on clear business value, dependable execution, and systems that hold up beyond the demo stage.</li>
-            </ul>
-
-            <div class="support-statline">
-              <div class="stat-chip">
-                <strong>5+</strong>
-                <span class="muted">featured projects</span>
-              </div>
-              <div class="stat-chip">
-                <strong>3+</strong>
-                <span class="muted">core service areas</span>
-              </div>
-              <div class="stat-chip">
-                <strong>1+</strong>
-                <span class="muted">competition recognition</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-  
-
-      <div class="stats-section">
-        <div class="stat-card">
-          <div class="stat-number">5+</div>
-          <div class="stat-label">Projects spanning automation, analytics, and AI-driven business workflows</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">3+</div>
-          <div class="stat-label">Core strengths in web scraping, workflow automation, and data systems</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">1+</div>
-          <div class="stat-label">Recognition that supports execution under pressure and real problem-solving</div>
-        </div>
-      </div>
-
-      <div class="skills-section section-shell">
-        <h2 class="section-title">What I Work With</h2>
-        <p class="section-intro">
-          My work is end-to-end. I move between data collection, system logic, integrations, analytics,
-          and AI workflow orchestration depending on what the problem actually needs.
+    <div class="portfolio-hero">
+      <div class="hero-copy">
+        <span class="hero-role">Kelvin Anowu / Data Scientist</span>
+        <h1>I collect data and turn it into answers.</h1>
+        <p class="hero-summary muted">
+          I build data collection pipelines, organize messy records, and use Python and SQL to answer business questions.
         </p>
-        <div class="skills-grid">
-          <div class="skill-category">
-            <h3>Web Scraping</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Scrapy</span>
-              <span class="skill-tag">Playwright</span>
-              <span class="skill-tag">Selenium</span>
-              <span class="skill-tag">BeautifulSoup</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>Automation Workflows</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">n8n</span>
-              <span class="skill-tag">APIs</span>
-              <span class="skill-tag">Webhooks</span>
-              <span class="skill-tag">Google Sheets</span>
-              <span class="skill-tag">Gmail</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>Data Engineering</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">PostgreSQL</span>
-              <span class="skill-tag">Supabase</span>
-              <span class="skill-tag">FastAPI</span>
-              <span class="skill-tag">Data Pipelines</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>AI Systems</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">LLM Integrations</span>
-              <span class="skill-tag">Voice AI</span>
-              <span class="skill-tag">Lead Routing</span>
-              <span class="skill-tag">Structured Outputs</span>
-            </div>
-          </div>
-          <div class="skill-category">
-            <h3>Analytics & Decision Support</h3>
-            <div class="skill-tags">
-              <span class="skill-tag">Pandas</span>
-              <span class="skill-tag">NumPy</span>
-              <span class="skill-tag">Tableau</span>
-              <span class="skill-tag">Matplotlib</span>
-              <span class="skill-tag">Decision Support</span>
-            </div>
-          </div>
+        <div class="hero-actions">
+          <a class="portfolio-button" href="#selected-work">View selected work</a>
+          <a class="portfolio-link" href="mailto:anowukelvin45@gmail.com">Get in touch <span aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
-
-      <div class="pillars-section section-shell">
-        <h2 class="section-title">What I Do</h2>
-        <p class="section-intro">
-          I work best where messy operations, scattered data, and repetitive manual processes need to become one dependable system.
-        </p>
-        <div class="pillars">
-          <div class="pillar">
-            <div class="pillar-icon">🕸️</div>
-            <h3>Build web scraping systems</h3>
-            <p class="muted">
-              I build data extraction systems for static and dynamic websites so businesses can collect market data, property listings, leads, and competitive intelligence at scale.
-            </p>
-          </div>
-
-          <div class="pillar">
-            <div class="pillar-icon">⚙️</div>
-            <h3>Automate business workflows</h3>
-            <p class="muted">
-              I use n8n, APIs, and backend logic to connect capture, storage, routing, communication, and follow-up into workflows that run reliably in the background.
-            </p>
-          </div>
-
-          <div class="pillar">
-            <div class="pillar-icon">🧠</div>
-            <h3>Turn data into decisions</h3>
-            <p class="muted">
-              I turn raw events and structured records into dashboards, scoring systems, and AI-assisted tools that help teams respond faster and make better decisions.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="featured-section section-shell">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Selected Work</h2>
-            <p class="section-intro">A focused mix of automation, data engineering, analytics, and AI workflow projects built around real business use cases.</p>
-          </div>
-          <button class="btn-link" onclick="showTab('projects')">
-            View All →
-          </button>
-        </div>
-
-        <div class="featured-grid">
-          <a href="projects/ai-voice-lead-capture.html" class="project-card-link">
-            <div class="featured-card">
-              <div class="featured-tag">Voice AI Automation</div>
-              <h3>AI Voice Lead Capture System</h3>
-              <p class="muted">
-                AI voice workflow for inbound real estate calls that captures structured lead data, prevents duplicates, and alerts agents instantly.
-              </p>
-              <div class="featured-tech">
-                <span>Vapi</span>
-                <span>n8n</span>
-                <span>Google Sheets</span>
-                <span>Gmail</span>
-              </div>
-              <span class="featured-link">View Project →</span>
-            </div>
-          </a>
-
-          <a href="projects/whatsapp-ai-property-assistant.html" class="project-card-link">
-            <div class="featured-card">
-              <div class="featured-tag">PropTech AI</div>
-              <h3>WhatsApp AI Property Assistant</h3>
-              <p class="muted">
-                Multi-tenant WhatsApp lead qualification and property matching system with image delivery, scoring, and agent handoff.
-              </p>
-              <div class="featured-tech">
-                <span>Next.js</span>
-                <span>n8n</span>
-                <span>Supabase</span>
-                <span>Ollama</span>
-              </div>
-              <span class="featured-link">View Project →</span>
-            </div>
-          </a>
-
-          <a href="projects/ds-dominion.html" class="project-card-link">
-            <div class="featured-card">
-              <div class="featured-tag">Data Engineering</div>
-              <h3>InsightBot (DS Dominion)</h3>
-              <p class="muted">
-                News aggregation and insight platform combining scraping, storage, analytics, and visualization across multiple sources.
-              </p>
-              <div class="featured-tech">
-                <span>Python</span>
-                <span>SQL</span>
-                <span>Flask</span>
-                <span>Tableau</span>
-              </div>
-              <span class="featured-link">View Project →</span>
-            </div>
-          </a>
-
-          <a href="projects/customer_churn.html" class="project-card-link">
-            <div class="featured-card">
-              <div class="featured-tag">Decision Intelligence</div>
-              <h3>Customer Churn Prediction</h3>
-              <p class="muted">
-                End-to-end churn modeling workflow that turns telecom data into ranked retention signals and explainable outputs.
-              </p>
-              <div class="featured-tech">
-                <span>Python</span>
-                <span>Scikit-learn</span>
-                <span>Streamlit</span>
-                <span>SQL</span>
-              </div>
-              <span class="featured-link">View Project →</span>
-            </div>
-          </a>
-        </div>
-      </div>
+      <img class="hero-portrait" src="assets/Ugo1.jpg" width="864" height="1184" alt="Kelvin Anowu">
     </div>
+
+    <section class="portfolio-block" id="selected-work" aria-labelledby="selected-work-title">
+      <div class="portfolio-heading">
+        <h2 id="selected-work-title">Selected Work</h2>
+        <button type="button" class="portfolio-link" onclick="showTab('projects')">All projects <span aria-hidden="true">&rarr;</span></button>
+      </div>
+
+      <a class="work-entry" href="projects/ds-dominion.html">
+        <div class="work-image">
+          <img src="assets/dashboard.png" width="2876" height="1800" loading="lazy" alt="InsightBot Tableau dashboard for exploring news trends">
+        </div>
+        <div>
+          <span class="work-category">Data Collection &amp; Engineering</span>
+          <h3>InsightBot (DS Dominion)</h3>
+          <p class="muted">Collects news across multiple sources, standardizes article records, and lets readers explore coverage patterns in Tableau.</p>
+          <span class="portfolio-link">Read case study <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+
+      <a class="work-entry" href="projects/customer_churn.html">
+        <div class="work-image">
+          <img src="assets/churn_dashboard_overview.png" width="2880" height="1620" loading="lazy" alt="Customer churn dashboard showing telecom retention metrics">
+        </div>
+        <div>
+          <span class="work-category">Analytics &amp; Machine Learning</span>
+          <h3>Customer Churn Prediction</h3>
+          <p class="muted">Uses telecom data to identify customers at risk of leaving and explore which factors contribute to churn.</p>
+          <span class="portfolio-link">Read case study <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+
+      <a class="work-entry" href="projects/Ai-data-science.html">
+        <div class="work-image">
+          <img src="assets/feature.png" width="942" height="384" loading="lazy" alt="Feature importance from the product reorder model">
+        </div>
+        <div>
+          <span class="work-category">Predictive Modeling</span>
+          <h3>Product Reorder Prediction</h3>
+          <p class="muted">Builds SQL features from purchase histories and uses LightGBM to rank products a shopper is likely to buy again.</p>
+          <span class="portfolio-link">Read case study <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="portfolio-block" aria-labelledby="skills-title">
+      <div class="portfolio-heading">
+        <h2 id="skills-title">Skills &amp; Tools</h2>
+      </div>
+      <div class="skills-rows">
+        <div class="skill-row">
+          <h3>Domain Expertise</h3>
+          <div>
+            <p>Data collection, data integrity, problem solving, and analytical thinking</p>
+            <p class="skill-tools">Python, Scrapy, Playwright, Selenium, BeautifulSoup, REST APIs</p>
+          </div>
+        </div>
+        <div class="skill-row">
+          <h3>Data &amp; AI Systems</h3>
+          <div>
+            <p>Large-scale data pipelines, human data operations, data integrity, and scalability</p>
+            <p class="skill-tools">PostgreSQL, MySQL, Supabase</p>
+          </div>
+        </div>
+        <div class="skill-row">
+          <h3>Data Analysis</h3>
+          <div>
+            <p>Excel, SQL, and Tableau</p>
+            <p class="skill-tools">pandas, Streamlit, scikit-learn, LightGBM</p>
+          </div>
+        </div>
+        <div class="skill-row">
+          <h3>Operational Leadership</h3>
+          <p>Cross-functional team management, workflow optimization, and KPI tracking</p>
+        </div>
+        <div class="skill-row">
+          <h3>Web Development</h3>
+          <p>HTML and CSS</p>
+        </div>
+        <div class="skill-row">
+          <h3>AI Tools</h3>
+          <p>ChatGPT, prompt engineering, and agentic AI</p>
+        </div>
+      </div>
+    </section>
   </section>
 
   <section id="about" class="section">
-  <div class="card">
-    <h2>About Me</h2>
-
-    <p> I am a Data Scientist and AI Automation Developer who enjoys building systems that make complex 
-      problems simpler and more manageable. My work focuses on the practical side of technology — turning raw data, 
-      repetitive workflows, and everyday business challenges into structured systems that help people make better 
-      decisions and save time. </p> 
-    <p> My journey into data and automation started with a simple curiosity: why do so many businesses have access to 
-      large amounts of information but still struggle to use it effectively? I quickly realized that the real challenge 
-      is rarely the data itself — it’s the lack of systems that organize, interpret, and act on that data in a meaningful
-      way. Since then, I’ve been focused on designing solutions that bridge that gap. </p> 
-    <p> Much of my work begins with messy, real-world data. I enjoy the process of cleaning it, exploring patterns,
-      and asking the kinds of questions that reveal what truly matters. Using tools such as Python and SQL, I analyze 
-      datasets, build models, and develop dashboards that help transform raw information into clear insights that people 
-      can actually use. </p> 
-    <p> But analysis alone is rarely enough. Many of the problems businesses face are operational — slow response times,
-      scattered leads, repetitive customer questions, or manual processes that consume valuable time. This is where automation 
-      becomes powerful. I design AI-driven workflows and intelligent automation systems that connect data, APIs, messaging 
-      platforms, and machine learning models to create processes that work automatically in the background. </p> 
-    <p> In recent projects, I’ve been building AI-powered lead management and communication systems for industries such as 
-      real estate, where response time and organization are critical. These systems use automation tools and AI agents to 
-      capture leads, qualify them, store structured data, and guide conversations in a natural way — helping businesses r
-      espond faster and manage opportunities more effectively. </p> 
-    <p> I enjoy working across the full lifecycle of a solution — from understanding the problem and structuring the data, 
-      to building automation workflows, integrating APIs, and deploying systems that operate reliably in real environments. 
-      To me, data science, automation, and AI are not isolated skills, but parts of a larger toolkit for solving practical
-      problems. </p> 
-    <p> What drives my work is the idea that technology should reduce complexity rather than add to it. The best systems 
-      are often the ones that quietly do their job in the background — organizing information, answering questions, 
-      and enabling people to focus on the decisions that matter most. </p> 
-    <p> I’m always interested in building systems that combine data, AI, and automation in thoughtful ways. Whether 
-      it’s developing a data analysis project, designing an intelligent workflow, or creating an AI-powered assistant, 
-      my goal remains the same: transform uncertainty and scattered information into tools that people can rely on. </p>
-  </div>
-</section>
+    <div class="card">
+      <h2>About Me</h2>
+      <p>
+        I'm Kelvin Anowu, a data scientist based in Lagos, Nigeria. I work across data collection,
+        data engineering, and analytics, from gathering records to building dashboards and predictive models.
+      </p>
+      <p>
+        I like working with messy, real-world data. That often means bringing records from different sources
+        into a common format, checking their quality, and using Python and SQL to answer questions the raw data
+        couldn't answer on its own.
+      </p>
+      <p>
+        My past work also includes WhatsApp and voice prototypes for real estate teams.
+        Those projects used automation to capture, qualify, and route leads.
+      </p>
+    </div>
+  </section>
 
 
   <section id="projects" class="section">
+    <h2 class="projects-title">Projects</h2>
     <div class="projects-grid">
+      <a href="projects/ds-dominion.html" class="project-card-link">
+        <div class="card project-card">
+          <h3>InsightBot (DS Dominion)</h3>
 
-   <a href="projects/ai-voice-lead-capture.html" class="project-card-link">
-  <div class="card project-card">
-    <h3>AI Voice Lead Capture & Qualification System for Real Estate</h3>
+          <p class="muted">
+            A full-stack, data science–driven news aggregation and insight platform
+            that extracts, structures, and visualizes global news trends across
+            multiple sources and regions.
+          </p>
 
-    <p class="muted">
-      An AI-powered voice workflow that answers inbound real estate calls, captures
-      structured lead data, prevents duplicates, and routes high-intent prospects instantly.
-    </p>
+          <p><strong>Focus:</strong> Data collection, data engineering, analytics, visualization</p>
+          <p><strong>Tools:</strong> Python, SQL, Flask, MySQL, Tableau</p>
 
-    <p><strong>Focus:</strong> voice AI, lead scoring, workflow automation, and duplicate prevention</p>
-    <p><strong>Tools:</strong> Vapi, n8n, Google Sheets, Gmail</p>
+          <div class="project-cta">
+            <span>View Project</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
 
-    <div class="project-cta">
-      <span>View Project</span>
-      <span class="arrow">→</span>
-    </div>
-  </div>
-</a>
-     
-   <a href="projects/whatsapp-ai-property-assistant.html" class="project-card-link">
-  <div class="card project-card">
-    <h3>WhatsApp AI Property Assistant for Real Estate Agencies</h3>
+      <a href="projects/customer_churn.html" class="project-card-link">
+        <div class="card project-card">
+          <h3>Customer Churn Prediction</h3>
 
-    <p class="muted">
-      A multi-tenant WhatsApp assistant that qualifies buyer leads, searches agency
-      inventory, sends listing images, supports handoff, and alerts agents when intent
-      becomes strong.
-    </p>
+          <p class="muted">
+            An end-to-end machine learning system for predicting customer churn using
+            structured telecom data, exploratory analysis, and explainable models.
+          </p>
 
-    <p><strong>Focus:</strong> conversational lead qualification, listing search, human handoff, and agent alerting</p>
-    <p><strong>Tools:</strong> Next.js, n8n, Supabase, WhatsApp Cloud API, Ollama</p>
+          <p><strong>Focus:</strong> Predictive modeling, business decision support</p>
+          <p><strong>Tools:</strong> Python, Pandas, Scikit-learn, Streamlit</p>
 
-    <div class="project-cta">
-      <span>View Project</span>
-      <span class="arrow">→</span>
-    </div>
-  </div>
-</a>
-
-   <a href="projects/ds-dominion.html" class="project-card-link">
-  <div class="card project-card">
-    <h3>InsightBot (DS Dominion)</h3>
-
-    <p class="muted">
-      A full-stack, data science–driven news aggregation and insight platform
-      that extracts, structures, and visualizes global news trends across
-      multiple sources and regions.
-    </p>
-
-    <p><strong>Focus:</strong> Web scraping, data engineering, analytics, visualization</p>
-    <p><strong>Tools:</strong> Python, SQL, Flask, MySQL, Tableau</p>
-
-    <div class="project-cta">
-      <span>View Project</span>
-      <span class="arrow">→</span>
-    </div>
-  </div>
-</a>
-
-<a href="projects/customer_churn.html" class="project-card-link">
-  <div class="card project-card">
-    <h3>Customer Churn Prediction</h3>
-
-    <p class="muted">
-      An end-to-end machine learning system for predicting customer churn using
-      structured telecom data, exploratory analysis, and explainable models.
-    </p>
-
-    <p><strong>Focus:</strong> Predictive modeling, business decision support</p>
-    <p><strong>Tools:</strong> Python, Pandas, Scikit-learn, Streamlit</p>
-
-    <div class="project-cta">
-      <span>View Project</span>
-      <span class="arrow">→</span>
-    </div>
-  </div>
-</a>
+          <div class="project-cta">
+            <span>View Project</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
 
       <a href="projects/Ai-data-science.html" class="project-card-link">
-  <div class="card project-card">
-    <h3>Product Reorder Prediction (AI-Assisted)</h3>
+        <div class="card project-card">
+          <h3>Product Reorder Prediction (AI-Assisted)</h3>
 
-    <p class="muted">
-      An end-to-end system that predicts product reorders at user–product level
-      using SQL-first feature engineering, supervised machine learning, and
-      AI-assisted explanation.
-    </p>
+          <p class="muted">
+            An end-to-end system that predicts product reorders at user–product level
+            using SQL-first feature engineering, supervised machine learning, and
+            AI-assisted explanation.
+          </p>
 
-    <p><strong>Focus:</strong> Predictive modeling, explainable AI, decision intelligence</p>
-    <p><strong>Tools:</strong> Python, PostgreSQL, LightGBM, Ollama</p>
+          <p><strong>Focus:</strong> Predictive modeling, explainable AI, decision intelligence</p>
+          <p><strong>Tools:</strong> Python, PostgreSQL, LightGBM, Ollama</p>
 
-    <div class="project-cta">
-      <span>View Project</span>
-      <span class="arrow">→</span>
+          <div class="project-cta">
+            <span>View Project</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="projects/whatsapp-ai-property-assistant.html" class="project-card-link">
+        <div class="card project-card">
+          <h3>WhatsApp AI Property Assistant for Real Estate Agencies</h3>
+
+          <p class="muted">
+            A multi-tenant WhatsApp assistant that qualifies buyer leads, searches agency
+            inventory, sends listing images, supports handoff, and alerts agents when intent
+            becomes strong.
+          </p>
+
+          <p><strong>Focus:</strong> conversational lead qualification, listing search, human handoff, and agent alerting</p>
+          <p><strong>Tools:</strong> Next.js, n8n, Supabase, WhatsApp Cloud API, Ollama</p>
+
+          <div class="project-cta">
+            <span>View Project</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="projects/ai-voice-lead-capture.html" class="project-card-link">
+        <div class="card project-card">
+          <h3>AI Voice Lead Capture &amp; Qualification System for Real Estate</h3>
+
+          <p class="muted">
+            An AI-powered voice workflow that answers inbound real estate calls, captures
+            structured lead data, prevents duplicates, and routes high-intent prospects instantly.
+          </p>
+
+          <p><strong>Focus:</strong> voice AI, lead scoring, workflow automation, and duplicate prevention</p>
+          <p><strong>Tools:</strong> Vapi, n8n, Google Sheets, Gmail</p>
+
+          <div class="project-cta">
+            <span>View Project</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
     </div>
-  </div>
-</a>
-
-
-    </div>
-    
   </section>
 
   <footer class="site-footer">
@@ -2218,7 +2001,7 @@ body.dark .header {
     <div class="footer-left">
       <strong>Kelvin Anowu</strong>
       <p class="muted">
-        AI Automation Engineer building AI agents, automation systems, and business workflows that help companies operate more efficiently.
+        Data scientist focused on data collection, data engineering, and analytics.
       </p>
     </div>
 
@@ -2240,23 +2023,20 @@ body.dark .header {
 </div>
 
 <script>
-// Animate elements on scroll
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
-};
+if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+  const workObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+        workObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('fade-in');
-    }
-  });
-}, observerOptions);
+  document.querySelectorAll('.work-entry').forEach((entry) => workObserver.observe(entry));
+}
 
-document.querySelectorAll('.pillar, .stat-card, .skill-category, .featured-card').forEach(el => {
-  observer.observe(el);
-});
+document.getElementById('year').textContent = new Date().getFullYear();
 
 function showTab(id){
   document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
@@ -2268,6 +2048,7 @@ function showTab(id){
   if(id === 'home') buttons[0].classList.add('active');
   if(id === 'about') buttons[1].classList.add('active');
   if(id === 'projects') buttons[2].classList.add('active');
+  window.scrollTo(0, 0);
 }
 
 function toggleTheme(){
@@ -2288,50 +2069,7 @@ if(localStorage.getItem('theme')==='dark'){
   updateThemeButtons(true);
 }
 
-// Animate stats counter
-const animateStats = () => {
-  document.querySelectorAll('.stat-number').forEach(stat => {
-    const target = parseInt(stat.textContent);
-    let current = 0;
-    const increment = target / 50;
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= target) {
-        stat.textContent = target + '+';
-        clearInterval(timer);
-      } else {
-        stat.textContent = Math.floor(current) + '+';
-      }
-    }, 30);
-  });
-};
 
-// Trigger stats animation when visible
-const statsObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      animateStats();
-      statsObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.5 });
-
-const statsSection = document.querySelector('.stats-section');
-if (statsSection) {
-  statsObserver.observe(statsSection);
-}
-
-
-
-  function toggleMobileMenu() {
-  const menu = document.getElementById('mobileMenu');
-  menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-}
-
-function handleMobileNav(sectionId) {
-  toggleMobileMenu();
-  showTab(sectionId);
-}
   
 function toggleDrawer() {
   
