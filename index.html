@@ -132,6 +132,12 @@ p { line-height: 1.6; }
   stroke: var(--text-muted);
 }
 
+.profile-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 /* MAIN */
 .container {
   padding: 40px 56px 80px;
@@ -591,6 +597,7 @@ p { line-height: 1.6; }
 
 .footer-right {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   align-items: center;
 }
@@ -1678,10 +1685,14 @@ button.portfolio-link {
 </svg>
         <a href="https://www.linkedin.com/in/kelvin-anowu-27177614b/">Linkedin</a>
         </div>
-      <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="#000000">
-  <path d="M389.2 48H460L304.2 225.7 487 464H345.6L234.7 322.2 113.6 464H42.5L209.6 267.1 32 48h145.1l99.3 129.6L389.2 48zM364.4 421.8h39.2L132.5 88.4H90.1L364.4 421.8z"/>
-</svg>
-<a href="#">Twitter</a></div>
+      <div>
+        <a class="profile-x" href="https://x.com/mytortsandi" aria-label="Kelvin Anowu on X">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M389.2 48H460L304.2 225.7 487 464H345.6L234.7 322.2 113.6 464H42.5L209.6 267.1 32 48h145.1l99.3 129.6L389.2 48zM364.4 421.8h39.2L132.5 88.4H90.1L364.4 421.8z"/>
+          </svg>
+          X
+        </a>
+      </div>
     </div>
     <nav class="mobile-nav">
   <button onclick="navigateMobile('home')">Home</button>
@@ -1734,10 +1745,14 @@ button.portfolio-link {
         <a href="https://www.linkedin.com/in/kelvin-anowu-27177614b/">Linkedin</a>
         </div>
 
-    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="#000000">
-  <path d="M389.2 48H460L304.2 225.7 487 464H345.6L234.7 322.2 113.6 464H42.5L209.6 267.1 32 48h145.1l99.3 129.6L389.2 48zM364.4 421.8h39.2L132.5 88.4H90.1L364.4 421.8z"/>
-</svg>
-<a href="#">Twitter</a></div>
+    <div>
+      <a class="profile-x" href="https://x.com/mytortsandi" aria-label="Kelvin Anowu on X">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M389.2 48H460L304.2 225.7 487 464H345.6L234.7 322.2 113.6 464H42.5L209.6 267.1 32 48h145.1l99.3 129.6L389.2 48zM364.4 421.8h39.2L132.5 88.4H90.1L364.4 421.8z"/>
+        </svg>
+        X
+      </a>
+    </div>
   </div>
 </aside>
 
@@ -1781,7 +1796,7 @@ button.portfolio-link {
         </p>
         <div class="hero-actions">
           <a class="portfolio-button" href="#selected-work">View selected work</a>
-          <a class="portfolio-link" href="mailto:anowukelvin45@gmail.com">Get in touch <span aria-hidden="true">&nearr;</span></a>
+          <a class="portfolio-link" href="mailto:anowukelvin45@gmail.com">Email me <span aria-hidden="true">&nearr;</span></a>
         </div>
       </div>
       <img class="hero-portrait" src="assets/Ugo1.jpg" width="864" height="1184" alt="Kelvin Anowu">
@@ -2006,7 +2021,7 @@ button.portfolio-link {
     </div>
 
     <div class="footer-right">
-      <a href="mailto:anowukelvin45@gmail.com">Email</a>
+      <a href="mailto:anowukelvin45@gmail.com">anowukelvin45@gmail.com</a>
       <a href="https://github.com/ugochukwu11-glitch" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/kelvin-anowu-27177614b/" target="_blank">LinkedIn</a>
     </div>
